@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Trung tâm phần mềm viễn thông | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#EE0033',
+                            dark: '#0F172A',
+                            surface: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            background-color: #F8FAFC;
+            letter-spacing: -0.01em;
+        }
+
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .sidebar-item {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-item.active {
+            background: #EE0033;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(238, 0, 51, 0.25);
+        }
+
+        .card-modern {
+            background: white;
+            border: 1px solid rgba(226, 232, 240, 0.7);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 20px 25px -5px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-modern:hover {
+            box-shadow: 0 25px 30px -5px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+
+        .table-row {
+            transition: background-color 0.15s ease;
+        }
+
+        .table-row:hover {
+            background-color: #F1F5F9;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-900">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 glass-sidebar flex-shrink-0 flex flex-col z-50">
+            <div class="p-6">
+                <div class="flex items-center gap-3 px-2 mb-10">
+                    <div class="w-9 h-9 bg-brand-red rounded-xl flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">V-Software</span>
+                </div>
+
+                <nav class="space-y-1">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-4">Danh mục chính</div>
+                    
+                    <a href="#" class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold">
+                        <i class="fas fa-home-alt w-5"></i> Dashboard
+                    </a>
+                    <a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+                        <i class="fas fa-users w-5"></i> Nhân sự dự án
+                    </a>
+                    <a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+                        <i class="fas fa-briefcase w-5"></i> Quản lý dự án
+                    </a>
+                    <a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+                        <i class="fas fa-chart-pie w-5"></i> Báo cáo tổng hợp
+                    </a>
+                </nav>
+            </div>
+
+            <div class="mt-auto p-6 border-t border-slate-100">
+                <div class="bg-slate-50 rounded-2xl p-4 flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Quản+Lý&background=0F172A&color=fff" class="w-10 h-10 rounded-full shadow-sm">
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold truncate">Lê Văn A</p>
+                        <p class="text-[10px] text-slate-400 font-medium truncate">Manager Role</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- TOP BAR -->
+            <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-8 shrink-0 z-40">
+                <div class="flex items-center gap-4">
+                    <h1 class="text-lg font-bold">Tổng quan Dashboard</h1>
+                    <div class="h-4 w-px bg-slate-200"></div>
+                    <p class="text-xs text-slate-400 font-medium">Chào mừng trở lại, hôm nay là ngày 02 tháng 04, 2024</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <input type="text" placeholder="Tìm nhanh..." class="bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-xs w-64 focus:ring-2 focus:ring-brand-red/20 outline-none transition-all">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                    </div>
+                    <button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 relative">
+                        <i class="fas fa-bell text-slate-500"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-brand-red rounded-full border-2 border-white"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD VIEW -->
+            <div class="flex-1 overflow-y-auto p-8 space-y-8 animate-fade-in">
+                
+                <!-- STAT CARDS -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="card-modern p-6 rounded-3xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-group"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-green-500">+12%</span>
+                        </div>
+                        <p class="text-slate-400 text-xs font-semibold mb-1">Tổng thực tập sinh</p>
+                        <h3 class="text-2xl font-extrabold" id="count-total">245</h3>
+                    </div>
+                    
+                    <div class="card-modern p-6 rounded-3xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 bg-brand-red/10 text-brand-red rounded-xl flex items-center justify-center">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">Ổn định</span>
+                        </div>
+                        <p class="text-slate-400 text-xs font-semibold mb-1">Dự án đang chạy</p>
+                        <h3 class="text-2xl font-extrabold">18</h3>
+                    </div>
+
+                    <div class="card-modern p-6 rounded-3xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-xs font-semibold mb-1">PM / Quản lý</p>
+                        <h3 class="text-2xl font-extrabold">12</h3>
+                    </div>
+
+                    <div class="card-modern p-6 rounded-3xl bg-slate-900 border-none">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 bg-white/10 text-white rounded-xl flex items-center justify-center">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-xs font-semibold mb-1">Yêu cầu mới</p>
+                        <h3 class="text-2xl font-extrabold text-white">05</h3>
+                    </div>
+                </div>
+
+                <!-- MAIN SECTION: TABLE & LIST -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- TABLE -->
+                    <div class="lg:col-span-2 card-modern rounded-3xl overflow-hidden">
+                        <div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
+                            <h2 class="font-bold text-slate-800">Danh sách Thực tập sinh</h2>
+                            <button onclick="toggleModal(true)" class="bg-brand-red text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-red/20 hover:scale-[1.02] active:scale-95 transition-all">
+                                <i class="fas fa-user-plus mr-2"></i> Thêm nhân sự
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50/50 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                    <tr>
+                                        <th class="px-8 py-4">Nhân viên</th>
+                                        <th class="px-8 py-4">Dự án</th>
+                                        <th class="px-8 py-4">Quản lý (PM)</th>
+                                        <th class="px-8 py-4">Trạng thái</th>
+                                        <th class="px-8 py-4 text-right">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="internTable" class="divide-y divide-slate-100">
+                                    <!-- JS Render -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- SIDE CONTENT -->
+                    <div class="space-y-8">
+                        <div class="card-modern p-8 rounded-3xl">
+                            <h2 class="font-bold text-slate-800 mb-6">Tình trạng dự án</h2>
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-bold">
+                                        <span>BCCS 3.0</span>
+                                        <span class="text-brand-red">85%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-red w-[85%]"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-bold">
+                                        <span>Viettel Money</span>
+                                        <span class="text-indigo-500">60%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-indigo-500 w-[60%]"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-bold">
+                                        <span>AI Assistant</span>
+                                        <span class="text-amber-500">45%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber-500 w-[45%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-modern p-8 rounded-3xl bg-brand-red text-white border-none relative overflow-hidden">
+                            <div class="relative z-10">
+                                <p class="text-white/60 text-[10px] font-bold uppercase tracking-widest mb-2">Thông báo nội bộ</p>
+                                <h3 class="text-lg font-bold leading-tight mb-4">Cập nhật chính sách hỗ trợ thực tập sinh 2024</h3>
+                                <a href="#" class="text-xs font-bold bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg inline-block transition-all">Chi tiết <i class="fas fa-arrow-right ml-2"></i></a>
+                            </div>
+                            <i class="fas fa-quote-right absolute -bottom-4 -right-4 text-8xl text-white/10"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL FORM -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal(false)"></div>
+        <div class="bg-white w-full max-w-xl rounded-4xl shadow-2xl relative z-10 animate-fade-in overflow-hidden">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold">Thêm thông tin nhân sự</h3>
+                <button onclick="toggleModal(false)" class="text-slate-400 hover:text-slate-900 transition-colors"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <form id="addForm" class="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-1 md:col-span-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Họ và tên</label>
+                    <input type="text" id="in-name" required class="w-full bg-slate-50 border-none rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-red/10 outline-none">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Mã nhân viên</label>
+                    <input type="text" id="in-id" required class="w-full bg-slate-50 border-none rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-red/10 outline-none" placeholder="VS-xxxx">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Email</label>
+                    <input type="email" id="in-email" required class="w-full bg-slate-50 border-none rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-red/10 outline-none">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Tên Dự án</label>
+                    <input type="text" id="in-project" list="project-suggestions" required class="w-full bg-slate-50 border-none rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-red/10 outline-none" placeholder="Nhập tên dự án...">
+                    <datalist id="project-suggestions">
+                        <option value="BCCS 3.0">
+                        <option value="Viettel Money">
+                        <option value="My Viettel">
+                        <option value="AI Assistant">
+                        <option value="Cloud Platform">
+                        <option value="Core Banking v2">
+                    </datalist>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Quản lý (PM)</label>
+                    <input type="text" id="in-pm" required class="w-full bg-slate-50 border-none rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-red/10 outline-none">
+                </div>
+            </form>
+
+            <div class="p-8 bg-slate-50 flex gap-4">
+                <button onclick="toggleModal(false)" class="flex-1 py-3 text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors">Hủy</button>
+                <button onclick="saveData()" class="flex-1 bg-brand-red text-white py-3 rounded-xl text-sm font-bold shadow-lg shadow-brand-red/20 hover:bg-brand-red/90 transition-all">Lưu nhân sự</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fake Initial Data
+        let interns = [
+            { id: "VS-102", name: "Nguyễn Công Thành", project: "BCCS 3.0", pm: "Lê Minh Tâm", email: "thanhnc@viettel.com.vn", status: "Hoạt động" },
+            { id: "VS-105", name: "Phạm Hà Phương", project: "Viettel Money", pm: "Trần Văn B", email: "phuongph@viettel.com.vn", status: "Thử việc" },
+            { id: "VS-109", name: "Lê Anh Tuấn", project: "AI Assistant", pm: "Nguyễn Thị C", email: "tuanla@viettel.com.vn", status: "Hoạt động" }
+        ];
+
+        function toggleModal(show) {
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('hidden', !show);
+            if(show) document.getElementById('addForm').reset();
+        }
+
+        function saveData() {
+            const name = document.getElementById('in-name').value;
+            const id = document.getElementById('in-id').value;
+            const project = document.getElementById('in-project').value;
+            const pm = document.getElementById('in-pm').value;
+            const email = document.getElementById('in-email').value;
+
+            if(!name || !id || !pm || !project) return;
+
+            interns.unshift({ id, name, project, pm, email, status: "Hoạt động" });
+            toggleModal(false);
+            renderTable();
+        }
+
+        function renderTable() {
+            const table = document.getElementById('internTable');
+            document.getElementById('count-total').innerText = interns.length.toString().padStart(2, '0');
+
+            table.innerHTML = interns.map((item, index) => `
+                <tr class="table-row group">
+                    <td class="px-8 py-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-slate-100 rounded-full flex items-center justify-center text-xs font-bold text-slate-500">
+                                ${item.name.split(' ').pop()[0]}
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">${item.name}</p>
+                                <p class="text-[10px] text-slate-400 font-medium">${item.id} • ${item.email}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-8 py-5 text-sm font-medium text-slate-600">${item.project}</td>
+                    <td class="px-8 py-5 text-sm font-medium text-slate-600">${item.pm}</td>
+                    <td class="px-8 py-5">
+                        <span class="status-pill ${item.status === 'Hoạt động' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600'}">
+                            ${item.status}
+                        </span>
+                    </td>
+                    <td class="px-8 py-5 text-right">
+                        <button class="w-8 h-8 rounded-lg hover:bg-white hover:shadow-sm text-slate-400 hover:text-slate-900 transition-all">
+                            <i class="fas fa-ellipsis-v text-xs"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Initialize
+        window.onload = renderTable;
+    </script>
+</body>
+</html>
